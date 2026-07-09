@@ -22,7 +22,19 @@
 | fn + f5 | Run and Build |
 | Ctrl + Shift + B | Build |
 |Rebuild solution | CLean and Build |
-
+|Console.ReadKey() | Wait for the user to enter key |
+|Console.ReadLine() | Read an entire line from user (string type) |
+|Ctrl+D | Duplicate a line |
+|Ctrl+R+R| Rename all the variables |
+|f5  | Runs until next breakpoint|
+|f10 | Step over |
+|f11 | Step into |
+|Shift+f9 | Quick watch |
+|Ctrl+K+C | Comment out multiple lines |
+|Ctril+K+D | Code Formatting |
+| ^ | Access numbers from end of array(index from end) |
+| . . | Start accessing from the end of array and goes till end(range operator) |
+ 
 ## Creating a project
 1. Click on new project
 2. Go to Console App without framework
@@ -31,4 +43,9 @@
 5. Save and Build the file
 ---
 
+## `out` keyword 
+- The `out` keyword allows a method to return additional values through parameters. It is a form of **pass by reference**
+- If a value is passed as out, its value has to be specified inside the function.
 
+## TryParse() method
+- int.Parse() may return a runtime error while executing. TryParse() attempts to parse the string to int and if it is not possible it returns the default int value `0`
