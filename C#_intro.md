@@ -13,8 +13,25 @@
 - `clr` means **Common Language Runtime**. It provides a managed execution environment for code written in multiple .NET languages such as C#, VB.NET, and F#.
 - If `Nullable` is enable it will not allow null values for certain objects. To include null, use a question mark `?`
 - After building `bin` and `obj` files are created. 
-- Value type is **quantified and nullable** (Value-type int, float). Default value for reference is `null`(Reference type like arrays, class)
+- Value type is **quantified and nullable** (Value-type int, float). Default value for reference type is `null`(Reference type like arrays, class)
 - String is basically a **reference type** but virtually taken as a value type.
+- **Anti Pattern** is something we should avoid if our code is supposed to be high quality. Ex: Spaghetti Code
+- `Single` refers to the single precision of floating point numbers.
+- Datatype of variable is a **memory address**.
+
+## Basics
+- Methods are the building blocks of program.
+- When executed compiler converts it to **Intermediate Language**. The clr downloads this and `JIT` converts it to machine readable code.
+    ### Storage and Memory
+    - There are two types of storage - `Stack and Heap`.
+    - `Stack` has a sequential data arrangement. It stores the value itself and points to the address(long type). Stacks cannot store non quantifiable types. It creates **mini stack** to store non quantifiable values by breaking them down.
+    - When ran from main it stores in a basic stack. Refernce types cannot be stored in stack. If encountered(like a class or object), it creates a separate stack and stores the value and their reference is stored in the main stack.
+    - If a value is initialized and changed there may be two cases :
+        - The address which the variable has is replaced.
+        - New address space created with new value and the variable now points to it.
+    ### Garbage Collection
+    - `The Garbage Collector (GC)` in .NET is an automatic memory management system that reclaims memory occupied by objects no longer in use. It operates on the managed heap, dividing it into three generations (0, 1, and 2) to optimize memory allocation and collection. The drawback is the time consumed to clear the unused memory. 
+- If a value type changes the whole value change, if the reference type changes the values will not change but the reference changes.
 
 ## Shortcuts
 | Key  |  Description |
@@ -41,11 +58,15 @@
 3. Give a name and location
 4. Solution file and cs file should not be in the same directory
 5. Save and Build the file
----
 
-## `out` keyword 
+
+## Methods and Keywords
+### `out` keyword 
 - The `out` keyword allows a method to return additional values through parameters. It is a form of **pass by reference**
 - If a value is passed as out, its value has to be specified inside the function.
 
-## TryParse() method
+### `TryParse()` method
 - int.Parse() may return a runtime error while executing. TryParse() attempts to parse the string to int and if it is not possible it returns the default int value `0`
+
+## Object Oriented Programming
+- Object Oriented Programming organizes code into classes and objects which is used for modularity and code reusability. A `class` is the blueprint of the object of the same type.
