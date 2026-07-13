@@ -51,31 +51,28 @@
 |git commit --amend | redo commit |
 
 ---
-
-
----
 ## Merging 
 - Merging is combining the changes from one branch to another branch.
 - In a project people will be working on different features so we create branches.
 - After development these branches has to be attached to the main. 
 - For merging we should be present in the destination branch and the branch which is the source should be given in branch name. `git merge source-branch`
 
-**Types of merging**
-1. Fast forward merge - There is no change in the main and when we merge the branch it simply moves the pointer.      
+  **Types of merging**
+  1. Fast forward merge - There is no change in the main and when we merge the branch it simply moves the pointer.      
 
-2. Three way merge - There has been commits in both main and branch. Branches will be combined using a merge commit.
+  2. Three way merge - There has been commits in both main and branch. Branches will be combined using a merge commit.
 
-- A conflict happens when Git cannot decide which change is correct. It usually occur between two commits. 
-- In this case we created a branch called "fy-26" commited changes and moved back to "finance" branch and commit changes there and merge fy-26. There we will get a conflict as there are changes in same file.
-- After resolving conflict we can add and commit the changes and push to the branch. 
+  - A conflict happens when Git cannot decide which change is correct. It usually occur between two commits. 
+  - In this case we created a branch called "fy-26" commited changes and moved back to "finance" branch and commit changes there and merge fy-26. There we will get a conflict as there are changes in same file.
+  - After resolving conflict we can add and commit the changes and push to the branch. 
 
-**Steps to follow**
-1. Switch to parent branch and pull the latest code.
-2. Create own feature branch
-3. Make changes and commit
-4. Push to the feature branch
-5. Switch to the parent branch and pull changes
-6. Merge the child commit in the parent commit after resolving conflict push to the parent branch.
+  **Steps to follow**
+  1. Switch to parent branch and pull the latest code.
+  2. Create own feature branch
+  3. Make changes and commit
+  4. Push to the feature branch
+  5. Switch to the parent branch and pull changes
+  6. Merge the child commit in the parent commit after resolving conflict push to the parent branch.
 
 ## .gitignore files
 - The `.gitignore` file tells Git which files or folders it should ignore. It uses a simple pattern matching rules called **glob patterns**
