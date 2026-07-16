@@ -6,6 +6,13 @@
 - WSA (Windows Subsystem for Android) is a Microsoft feature for Windows 11 that allowed Android apps to run natively on PCs using a virtualized Android environment.
 - The general files are tracked by a solution file which is a collection of projects.
 
+## Look into
+csv, soc, mvc, json
+
+
+## Single Responsiblity Principle
+- A model is the container that defines a structure. It stores only the data.
+
 ## Short Notes
 - Top-level statements allow you to write executable code directly at the root of a C# file without wrapping it in a class or a Main method
 - Boilerplate refers to standardized, reusable text or code that can be used with minimal modification across multiple contexts.
@@ -19,6 +26,7 @@
 - `Single` refers to the single precision of floating point numbers.
 - Datatype of variable is a **memory address**.
 - C# syntax is similar to C internally it behaves like Java. C# is faster than python because it converts the code to machine code which executes much faster than interpreting bytecode repeatedly. But it is slower than C because in C there is no runtime, no garbage collector or metadata. The CLR adds some overhead in exchange for safety and productivity.
+-`internal` can be accessed only within the **same namespace.**
 
 ## Basics
 - Methods are the building blocks of program.
