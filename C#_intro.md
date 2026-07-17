@@ -28,22 +28,6 @@ csv, soc, mvc, json
 - C# syntax is similar to C internally it behaves like Java. C# is faster than python because it converts the code to machine code which executes much faster than interpreting bytecode repeatedly. But it is slower than C because in C there is no runtime, no garbage collector or metadata. The CLR adds some overhead in exchange for safety and productivity.
 -`internal` can be accessed only within the **same namespace.**
 
-## Basics
-- Methods are the building blocks of program.
-- When executed compiler converts it to **Intermediate Language**. The clr downloads this and `JIT` converts it to machine readable code.
-    ### Storage and Memory
-    - There are two types of storage - `Stack and Heap`.
-    - `Stack` has a sequential data arrangement. It stores the value itself and points to the address(long type). Stacks cannot store non quantifiable types. It creates **mini stack** to store non quantifiable values by breaking them down.
-    - When ran from main it stores in a basic stack. Refernce types cannot be stored in stack. If encountered(like a class or object), it creates a separate stack and stores the value and their reference is stored in the main stack.
-    - If a value is initialized and changed there may be two cases :
-        - The address which the variable has is replaced.
-        - New address space created with new value and the variable now points to it.
-    - C# is called Managed Language meaning that the program runs under the control of the **.NET Common Language Runtime** rather than on the operating system. The CLR manages memory, security, exception handling, garbage collection, thread management and type safety.
-
-    ### Garbage Collection
-    - `The Garbage Collector (GC)` in .NET is an automatic memory management system that reclaims memory occupied by objects no longer in use. It operates on the managed heap, dividing it into three generations (0, 1, and 2) to optimize memory allocation and collection. The drawback is the time consumed to clear the unused memory. 
-- If a value type changes the whole value change, if the reference type changes the values will not change but the reference changes.
-
 ## Shortcuts
 | Key  |  Description |
 |------|---------------|
@@ -59,9 +43,11 @@ csv, soc, mvc, json
 |f11 | Step into |
 |Shift+f9 | Quick watch |
 |Ctrl+K+C | Comment out multiple lines |
-|Ctril+K+D | Code Formatting |
+|Ctrl+K+D | Code Formatting |
 | ^ | Access numbers from end of array(index from end) |
 | . . | Start accessing from the end of array and goes till end(range operator) |
+| ctor + Tab + Tab | Create a constructor automatically | 
+| init | Helps set a property during object creation and after that behaves like setter did not exist | 
  
 ## Creating a project
 1. Click on new project
@@ -70,8 +56,16 @@ csv, soc, mvc, json
 4. Solution file and cs file should not be in the same directory
 5. Save and Build the file
 
+## Methods
+### string.Split()
+- string.Split takes a *string and a separator* as parameters. It splits the string into pieces by the separator. The separator can either be a string or a char.
+![diagram](images/stringSplit.png)
 
-## Methods and Keywords
+### string.Join()
+- string.Join does the opposite: it takes a collection of strings and joins them with a given separator. Please notice that this method is a static method in the string class. The separator can be a char or a string.
+![diagram](images/stringJoin.png)
+
+## Keywords
 ### `out` keyword 
 - The `out` keyword allows a method to return additional values through parameters. It is a form of **pass by reference**
 - If a value is passed as out, its value has to be specified inside the function.
@@ -79,8 +73,46 @@ csv, soc, mvc, json
 ### `TryParse()` method
 - int.Parse() may return a runtime error while executing. TryParse() attempts to parse the string to int and if it is not possible it returns the default int value `0`
 
+### static keyword
+- `static` belongs to the class as whole and not to a specific instance. So it cannot use the instance data like values of fields and other properties.
+- static classes can contain only static methods. You can add the static modifier to a local function. A static local function can't capture local variables or instance state.
+- While an instance of a class contains a separate copy of all instance fields of the class, there's only one copy of each static field.
+- If private methods dont use instance data make then static.`const` values are implicitly(default) static. const values inside a class can be accessed by the class name and not the instance name.
+- default access modifier for classes and methods is `private`. If the static feilds are not initialized then they are assigned to their default value. For example : private static DateTime _date; will store the default DateTime (new DateTime(0))
+    Date: 01/01/0001 (January 1st, year 1)
+    Time: 00:00:00 (midnight)
+    Kind: DateTimeKind.Unspecified
+
+    *Use Cases for static in C#*
+   - Utility / Helper Methods
+   - Constants Shared by All Objects
+   - Shared Counters and Global State
+   - Singleton Pattern Support
+   - Extension Methods
+   - Static Constructors
+   - Static Classes
+
 ## Object Oriented Programming
 - Object Oriented Programming organizes code into classes and objects which is used for modularity and code reusability. A `class` is the blueprint of the object of the same type.
 - The object size isn't always known at the compile time and may outlive the method that created it. So its allocated on the managed heap. The reference itself is typically stored on the stack(when it is local variable).
   ### Inheritance
   - C# does not allow multiple inheritance as it may cause *Diamond Problem*. Consider that there is a Living class which has a method called "move()". Animal and Machine class are inherited from it. RobotDog class inherits from both Animal and Machine class and implements move(). Then it arises a confusion from which class to call the method as they both inherit from Living class.
+
+## Q&A
+**1. Comparing constructor and object initializer**
+**Ans:** 
+Constructor
+Purpose: Ensures required initialization logic runs when an object is created.
+When to use:
+You need to enforce mandatory parameters.
+You have complex initialization logic (e.g., validation, calculations).
+You want to prevent partially initialized objects.
+
+Object Initializer
+Purpose: Quickly set properties/fields after calling a constructor (usually the parameterless one).
+When to use:
+You want concise syntax for setting multiple properties.
+You don’t need complex validation in the constructor.
+You’re working with data transfer objects (DTOs) or models with public setters.
+
+*Note:* Use constructors when you need required parameters or logic during creation. Use object initializers for simple, flexible assignments — especially for DTOs, configuration objects, or test data.

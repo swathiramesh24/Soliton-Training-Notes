@@ -3,38 +3,16 @@
 - Pascal case : Anything that is a class, method or property that is exposed outside
 - Camel case : 
 - private values should be started with `underscore`. Ex: _sample
-- interface should start with `i` prefix
+- interface should start with `i` prefix.
+- Use `Pascal case` for primary constructor parameters(type names, properties, methods and constants). 
+- Use `Camel case` for primary constructor parameters on class and struct types(method parameters, local variables, private fields).
+- Use `required` properties instead of constructors to force initialization of property values.
+- `public field names` should start with a capital letter. `private field names` should start with an underscore followed by a lowercase letter.
+- Name of the method should always start with a `verb`.
+- Name of the property should start with a `capital letter`.
 
-### Structure
-- Data model contains the definition
-- Guid -> globally unique identifier. When accessed simultaneously it will not provide duplicates
-
-- Start with Model, Controller, Viewer'
-
-## Model 
-- Since it contains information name it with Info word.
-- Model contains the get and set methods
-- Core consists of Models and does not depend on anything.
-
-## Storage/ Persistance
-- Create a file called `Repository` to store the values. The input in the model.
-- A list can be created as a private list.
-- It involves create, read, update, delete.
-- It should only store values and not verifying.
-- Cloning should be done here.
-- CRUD operations are done.
-
-## Services
-- It checks for edge cases.
-- Acts as a bridge between repository and UI.
-
-## Helper class
-- Contains common checks that can be grown like verifying name and emails
-
-### Notes
-- Field values should not be exposed 
-- In general, properties should be public
-- Class name and Property name should not be same
-- If there is only get accessor set will be zero
-- `required` requires to set the values
-- `Dependency Injection (DI)` is a design pattern where a class’s required dependencies are provided from an external source rather than being created internally.
+### Language Guidelines
+- Use `LINQ` queries and methods for collection manipulation to improve code readability.
+- Use `var` only when a reader can infer the type from the expression.
+- Use string interpolation to concatenate short strings. Example : string displayName = $"{nameList[n].LastName}, {nameList[n].FirstName}";
+- When append strings in loops, especially when you are working with large amount of text, use `System.Text.StringBuilder` object.
