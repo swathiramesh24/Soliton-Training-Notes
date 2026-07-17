@@ -1,7 +1,5 @@
 ### Naming Conventions
-- Dont use underscores
-- Pascal case : Anything that is a class, method or property that is exposed outside
-- Camel case : 
+- Dont use underscores 
 - private values should be started with `underscore`. Ex: _sample
 - interface should start with `i` prefix.
 - Use `Pascal case` for primary constructor parameters(type names, properties, methods and constants). 
