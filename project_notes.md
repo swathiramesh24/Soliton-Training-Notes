@@ -10,6 +10,7 @@
 - `public field names` should start with a capital letter. `private field names` should start with an underscore followed by a lowercase letter.
 - Name of the method should always start with a `verb`.
 - Name of the property should start with a `capital letter`.
+- public methods should be above private methods.
 
 ### Language Guidelines
 - Use `LINQ` queries and methods for collection manipulation to improve code readability.
