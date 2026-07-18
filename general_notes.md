@@ -1,3 +1,42 @@
+# Networking
+## DNS
+- `Domain Name System` translates the human readable domain names into IP addresses.
+- Provides name to address resolution using hierarchical system to locate domain information.
+    
+    **Steps**
+    1. User requests to visit.
+    2. Local cache is checked for requested address.
+    3. If IP address not found in cache, it checks the host files (a system file that maps domain names to IP address locally)
+    4. If IP address not found locally, DNS resolver is queried (servre provided by ISP).
+    ![diagram](images/dns_flow.png)
+    
+    **Structure**
+    1. Root -> topmost level. Acts as the starting point.
+    2. Top Level Domains -> Directly below root that defines domain extensions like .com, .org, .net, .edu
+    3. Second Level Domains -> The main domain name registered by an organization. Appears before TLD.
+    4. Subdomains -> Extensions of main domain used for organization.
+    5. Hostnames -> Identifies specific servers or devices within a domain.
+
+- `Domain Name Server` is responsible for storing DNS records and answering queries to resolve domain names to IP address.
+- `DNS Lookup` also known as DNA resolution is the process of converting a domain name into its corresponding IP address.  
+
+    **Key Components**
+    1. DNS Resolver starts lookup process and acts  as an intermediary between client and DNS servers.
+    2. Recursive Query is where the resolver fetches the complete answer on behalf of the client
+    3. Iterative Query is where the server provides the best information it has or a referral.
+    4. Non Recursive Query is where the answer is already availale in cache or authoritive server.
+
+**Uses of reverse DNS**
+1. Network diagnostics
+2. Email security
+
+**DNS Record Types**
+- *Record* maps a domain name to its corresponding IPv4 address.
+- *CNAME Record* creates an alias that points one domain name to another domain name.
+- *MX Record* specifies the mail server responsible for receiving email for a domain.
+- *TXT Record* stores text information used for verification and email authorization purposes.
+---
+
 # Storage and Memory
 - There are two types of storage - `Stack and Heap`.
 - `Stack` has a sequential data arrangement. It stores the value itself and points to the address(long type). Stacks cannot store non quantifiable types. It creates **mini stack** to store non quantifiable values by breaking them down.

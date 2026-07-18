@@ -28,6 +28,7 @@ csv, soc, mvc, json
 - C# syntax is similar to C internally it behaves like Java. C# is faster than python because it converts the code to machine code which executes much faster than interpreting bytecode repeatedly. But it is slower than C because in C there is no runtime, no garbage collector or metadata. The CLR adds some overhead in exchange for safety and productivity.
 -`internal` can be accessed only within the **same namespace.**
 
+
 ## Shortcuts
 | Key  |  Description |
 |------|---------------|
