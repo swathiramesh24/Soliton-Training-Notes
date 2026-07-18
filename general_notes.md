@@ -64,7 +64,14 @@
 - `The Garbage Collector (GC)` in .NET is an automatic memory management system that reclaims memory occupied by objects no longer in use. It operates on the managed heap, dividing it into three generations (0, 1, and 2) to optimize memory allocation and collection. The drawback is the time consumed to clear the unused memory. 
 - If a value type changes the whole value change, if the reference type changes the values will not change but the reference changes.
 
+--- 
+
 # Microservices
 - Services get cloned when a certain limit is reached. For a limit of 1000, if 900 comes it clones to another server.
 - A main computer divides the load and gives to other systems. This is called *load balancer*. When requests are low, it shuts down unused systems. 
 - **Microservices** breaks the functions to chunks of services to avoid more time for booting. Only required services are scaled. Example: User can be scaled but not authentication. It generally uses *Clean Architecture*.
+
+---
+
+# Single Responsiblity Principle
+- A model is the container that defines a structure. It stores only the data.

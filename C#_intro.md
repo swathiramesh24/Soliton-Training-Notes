@@ -9,10 +9,6 @@
 ## Look into
 csv, soc, mvc, json
 
-
-## Single Responsiblity Principle
-- A model is the container that defines a structure. It stores only the data.
-
 ## Short Notes
 - Top-level statements allow you to write executable code directly at the root of a C# file without wrapping it in a class or a Main method
 - Boilerplate refers to standardized, reusable text or code that can be used with minimal modification across multiple contexts.
@@ -27,6 +23,8 @@ csv, soc, mvc, json
 - Datatype of variable is a **memory address**.
 - C# syntax is similar to C internally it behaves like Java. C# is faster than python because it converts the code to machine code which executes much faster than interpreting bytecode repeatedly. But it is slower than C because in C there is no runtime, no garbage collector or metadata. The CLR adds some overhead in exchange for safety and productivity.
 -`internal` can be accessed only within the **same namespace.**
+- `public` can be accessed anywhere, `private` can be used only in the class that has it, `protected` can be accessed in the same class and the class that inherits it. But it cannot be used outisde the class, like calling the mthod outside.
+- In explicit conversion of objects if the conversion fails it leads to a runtime error. So the `as` keyword is used. When using as keyword if the conversion fails the value will only be `null`. But it can only be used with types that are nullable.
 
 
 ## Shortcuts
@@ -49,6 +47,7 @@ csv, soc, mvc, json
 | . . | Start accessing from the end of array and goes till end(range operator) |
 | ctor + Tab + Tab | Create a constructor automatically | 
 | init | Helps set a property during object creation and after that behaves like setter did not exist | 
+| using System.Diagnostics | measures how much time a code takes to execute | 
  
 ## Creating a project
 1. Click on new project
@@ -65,6 +64,11 @@ csv, soc, mvc, json
 ### string.Join()
 - string.Join does the opposite: it takes a collection of strings and joins them with a given separator. Please notice that this method is a static method in the string class. The separator can be a char or a string.
 ![diagram](images/stringJoin.png)
+
+### Object.ToString()
+- It returns a string that represents the current object. It converts an object to its string representation so that it is suitable for display.
+- Default implementations of the Object.ToString method return the fully qualified name of the objects type.
+![diagram](images/ToString.png)
 
 ## Keywords
 ### `out` keyword 
@@ -92,12 +96,14 @@ csv, soc, mvc, json
    - Extension Methods
    - Static Constructors
    - Static Classes
-
+ 
 ## Object Oriented Programming
 - Object Oriented Programming organizes code into classes and objects which is used for modularity and code reusability. A `class` is the blueprint of the object of the same type.
 - The object size isn't always known at the compile time and may outlive the method that created it. So its allocated on the managed heap. The reference itself is typically stored on the stack(when it is local variable).
   ### Inheritance
   - C# does not allow multiple inheritance as it may cause *Diamond Problem*. Consider that there is a Living class which has a method called "move()". Animal and Machine class are inherited from it. RobotDog class inherits from both Animal and Machine class and implements move(). Then it arises a confusion from which class to call the method as they both inherit from Living class.
+  ### Polymorphism
+  - Polymorphism is the provision of single interface to entities of different types.
 
 ## Q&A
 **1. Comparing constructor and object initializer**
@@ -117,3 +123,7 @@ You don’t need complex validation in the constructor.
 You’re working with data transfer objects (DTOs) or models with public setters.
 
 *Note:* Use constructors when you need required parameters or logic during creation. Use object initializers for simple, flexible assignments — especially for DTOs, configuration objects, or test data.
+
+**2. Consider that there is a parent class and a child class is derived from it. If they both consists of constructor, which will be called?**
+**Ans:**
+Both the constructors will be called first base and then the child class constructor.
