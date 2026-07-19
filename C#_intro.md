@@ -9,11 +9,15 @@
 ## Look into
 csv, soc, mvc, json
 
+# Fudamental Concepts
+- `clr` means **Common Language Runtime**. It provides a managed execution environment for code written in multiple .NET languages such as C#, VB.NET, and F#. `JIT` instead odf compiling the whole program immediately it compiles methods only when needed.
+- `public` can be accessed anywhere, `private` can be used only in the class that has it, `protected` can be accessed in the same class and the class that inherits it. But it cannot be used outisde the class, like calling the mthod outside.
+- CLR is the runtime execution engine responsible for running managed code. `.NET Runtime` is broader. It includes the CLR along with the Base Class Library (BCL), runtime libraries, and other components needed to execute .NET applications.
+
 ## Short Notes
 - Top-level statements allow you to write executable code directly at the root of a C# file without wrapping it in a class or a Main method
 - Boilerplate refers to standardized, reusable text or code that can be used with minimal modification across multiple contexts.
 - Output type is `exe` which is executable file. A Dynamic Link Library (DLL) is a file format used for holding multiple codes and procedures for Windows programs. It packs things for later use.
-- `clr` means **Common Language Runtime**. It provides a managed execution environment for code written in multiple .NET languages such as C#, VB.NET, and F#. `JIT` instead odf compiling the whole program immediately it compiles methods only when needed.
 - If `Nullable` is enable it will not allow null values for certain objects. To include null, use a question mark `?`
 - After building `bin` and `obj` files are created. 
 - Value type is **quantified and nullable** (Value-type int, float). Default value for reference type is `null`(Reference type like arrays, class)
@@ -23,11 +27,10 @@ csv, soc, mvc, json
 - Datatype of variable is a **memory address**.
 - C# syntax is similar to C internally it behaves like Java. C# is faster than python because it converts the code to machine code which executes much faster than interpreting bytecode repeatedly. But it is slower than C because in C there is no runtime, no garbage collector or metadata. The CLR adds some overhead in exchange for safety and productivity.
 -`internal` can be accessed only within the **same namespace.**
-- `public` can be accessed anywhere, `private` can be used only in the class that has it, `protected` can be accessed in the same class and the class that inherits it. But it cannot be used outisde the class, like calling the mthod outside.
 - In explicit conversion of objects if the conversion fails it leads to a runtime error. So the `as` keyword is used. When using as keyword if the conversion fails the value will only be `null`. But it can only be used with types that are nullable.
 
 
-## Shortcuts
+# Shortcuts
 | Key  |  Description |
 |------|---------------|
 | fn + f5 | Run and Build |
@@ -56,7 +59,7 @@ csv, soc, mvc, json
 4. Solution file and cs file should not be in the same directory
 5. Save and Build the file
 
-## Methods
+# Methods
 ### string.Split()
 - string.Split takes a *string and a separator* as parameters. It splits the string into pieces by the separator. The separator can either be a string or a char.
 ![diagram](images/stringSplit.png)
@@ -70,7 +73,7 @@ csv, soc, mvc, json
 - Default implementations of the Object.ToString method return the fully qualified name of the objects type.
 ![diagram](images/ToString.png)
 
-## Keywords
+# Keywords
 ### `out` keyword 
 - The `out` keyword allows a method to return additional values through parameters. It is a form of **pass by reference**
 - If a value is passed as out, its value has to be specified inside the function.
@@ -96,14 +99,32 @@ csv, soc, mvc, json
    - Extension Methods
    - Static Constructors
    - Static Classes
+
+- Static classes are sealed because they only contain static methods, and static methods cannot be overridden. Because the whole point of overriding is to have a specific implementation of a method used when executed on specific instance but static methods are not called on instances. 
  
-## Object Oriented Programming
+# Object Oriented Programming
 - Object Oriented Programming organizes code into classes and objects which is used for modularity and code reusability. A `class` is the blueprint of the object of the same type.
 - The object size isn't always known at the compile time and may outlive the method that created it. So its allocated on the managed heap. The reference itself is typically stored on the stack(when it is local variable).
   ### Inheritance
   - C# does not allow multiple inheritance as it may cause *Diamond Problem*. Consider that there is a Living class which has a method called "move()". Animal and Machine class are inherited from it. RobotDog class inherits from both Animal and Machine class and implements move(). Then it arises a confusion from which class to call the method as they both inherit from Living class.
   ### Polymorphism
   - Polymorphism is the provision of single interface to entities of different types.
+  ### Abstraction
+  - Designing software around behaviour (what an object does) instead of implementation (how it does it).
+  - This follows the *Dependency Inversion Principle* which states that high level modules should not depend on low level modules.
+  - Choose an abstract class when multiple related classes share state and common implementation that you want to reuse. Choose an interface when you want to define a capability or contract that unrelated classes can implement.
+  - Interface is a *CAN DO* relationship while Abstraction is *IS A* relationship.
+- When we use {get; set;} it automatically creates a hidden backing field.
+- Constructor overloading cannot be done by overload of return type. `this` means calling constructor in the same class, while `base` means calling a constructor in the parent class.
+
+  | Abstract Class                 | Interface                                                                         |
+| ------------------------------ | --------------------------------------------------------------------------------- |
+| Can have implementation        | No instance state; can define contracts and (modern C#) default interface methods |
+| Can have fields                | Cannot have instance fields                                                       |
+| Constructors allowed           | No constructors for object creation                                               |
+| Single inheritance             | Multiple interfaces can be implemented                                            |
+| Represents "is-a" relationship | Represents a capability/contract ("can-do")                                       |
+
 
 ## Q&A
 **1. Comparing constructor and object initializer**
