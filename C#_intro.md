@@ -5,14 +5,39 @@
 - Current version is .NET 10. It works on all the devices.
 - WSA (Windows Subsystem for Android) is a Microsoft feature for Windows 11 that allowed Android apps to run natively on PCs using a virtualized Android environment.
 - The general files are tracked by a solution file which is a collection of projects.
-
+ 
+ ---
+ 
 ## Look into
 csv, soc, mvc, json
-
+ 
+ ---
+ 
 # Fudamental Concepts
 - `clr` means **Common Language Runtime**. It provides a managed execution environment for code written in multiple .NET languages such as C#, VB.NET, and F#. `JIT` instead odf compiling the whole program immediately it compiles methods only when needed.
 - `public` can be accessed anywhere, `private` can be used only in the class that has it, `protected` can be accessed in the same class and the class that inherits it. But it cannot be used outisde the class, like calling the mthod outside.
 - CLR is the runtime execution engine responsible for running managed code. `.NET Runtime` is broader. It includes the CLR along with the Base Class Library (BCL), runtime libraries, and other components needed to execute .NET applications.
+ 
+ ---
+ 
+# Short Concepts
+## Optional Parameters
+- An optional parameter is a method or constructor parameter that has a default value. Internally the method call is rewritten according to the parameters provided. The default value is provided before the method executes and is stored in the stack.
+  **Rules**
+  1. Optional parameters must come after required parameters.
+  2. The default value must be compile time constant.
+
+### Property and Backing field
+- A `property` is a class member that provides controlled access to a field. It does not exist as extra storage.
+- A `backing field` is the private variable that actually stores the data.
+- Only constructor can assign the `readonly` property. `init` allows assignment only during object creation.
+ 
+### Stateful and Stateless classes
+ - The `state` if an object is the data stored inside an object at a particular point of time.
+ - A `stateful class` stores data that changes over time and its behaviour depends on its current state. They have instance fields, store information, remember previous operations and the objects can have different values.
+ - A `stateless class` stores no instance speific data. Its methods depend only on their inputs.
+ 
+ ---
 
 ## Short Notes
 - Top-level statements allow you to write executable code directly at the root of a C# file without wrapping it in a class or a Main method
@@ -28,8 +53,9 @@ csv, soc, mvc, json
 - C# syntax is similar to C internally it behaves like Java. C# is faster than python because it converts the code to machine code which executes much faster than interpreting bytecode repeatedly. But it is slower than C because in C there is no runtime, no garbage collector or metadata. The CLR adds some overhead in exchange for safety and productivity.
 -`internal` can be accessed only within the **same namespace.**
 - In explicit conversion of objects if the conversion fails it leads to a runtime error. So the `as` keyword is used. When using as keyword if the conversion fails the value will only be `null`. But it can only be used with types that are nullable.
-
-
+ 
+ ---
+ 
 # Shortcuts
 | Key  |  Description |
 |------|---------------|
@@ -51,6 +77,9 @@ csv, soc, mvc, json
 | ctor + Tab + Tab | Create a constructor automatically | 
 | init | Helps set a property during object creation and after that behaves like setter did not exist | 
 | using System.Diagnostics | measures how much time a code takes to execute | 
+| @name | Lets use reserved keywords as variable, method or class names.Prefixing a string with @ tells the compiler to treat backslashes and newlines literally | 
+  
+ ---
  
 ## Creating a project
 1. Click on new project
@@ -58,7 +87,9 @@ csv, soc, mvc, json
 3. Give a name and location
 4. Solution file and cs file should not be in the same directory
 5. Save and Build the file
-
+ 
+ ---
+ 
 # Methods
 ### string.Split()
 - string.Split takes a *string and a separator* as parameters. It splits the string into pieces by the separator. The separator can either be a string or a char.
@@ -72,7 +103,13 @@ csv, soc, mvc, json
 - It returns a string that represents the current object. It converts an object to its string representation so that it is suitable for display.
 - Default implementations of the Object.ToString method return the fully qualified name of the objects type.
 ![diagram](images/ToString.png)
-
+ 
+### Extension methods
+- Extension methods allow us to seemingly add methods to an existing type without modifying the type's source code.
+- Extension methods can only be defined in `static classes`. The extension method should also be static in nature.
+- The parameter of the extended type must always be the first parameter, and all the other parameter must be after this.
+ ---
+ 
 # Keywords
 ### `out` keyword 
 - The `out` keyword allows a method to return additional values through parameters. It is a form of **pass by reference**
@@ -100,7 +137,18 @@ csv, soc, mvc, json
    - Static Constructors
    - Static Classes
 
-- Static classes are sealed because they only contain static methods, and static methods cannot be overridden. Because the whole point of overriding is to have a specific implementation of a method used when executed on specific instance but static methods are not called on instances. 
+- Static classes are `sealed` because they only contain static methods, and *static methods cannot be overridden*. Because the whole point of overriding is to have a specific implementation of a method used when executed on specific instance but static methods are not called on instances. 
+ 
+### nameof expression
+- A `nameof` expression produces the name of a variable type or a member as the string constant. It is evaluated at compile time. 
+
+### init keyword
+- It follows the principle, I want an object to be configurable when its created but immutable afterward.
+`init` allows the property to be assigned only during the object initialization.
+- You can also use init in constructor operations and also as backing fields.
+- It is cleaner and more flexible than private set. Private set allows values only during constructor or method inside the class. But by using init we can assign values during object initialization but not allowed to modify afterwards.
+ 
+ ---
  
 # Object Oriented Programming
 - Object Oriented Programming organizes code into classes and objects which is used for modularity and code reusability. A `class` is the blueprint of the object of the same type.
@@ -124,7 +172,16 @@ csv, soc, mvc, json
 | Constructors allowed           | No constructors for object creation                                               |
 | Single inheritance             | Multiple interfaces can be implemented                                            |
 | Represents "is-a" relationship | Represents a capability/contract ("can-do")                                       |
-
+ 
+ ---
+ 
+# Interfaces
+- Interfaces are used to define a base type for types exposing methods with the same signature. A method that implements the interface must be `public` and should be overrriden as they are implicitly `virtual`
+- It creates a `behave like` relationship between types
+- In abstraction, multiple classes share the same common behaviour but also needs their own implementation.
+- Interfaces define a contract that classes must implement, the classes may be unrelated but they need the same capability.
+- It cannot have a different parameter or a return type from the interface method.
+- When an interface is inherited from another interface, there is no need to override or implement the method in that interface but should be implemented in the class that inherits it. 
 
 ## Q&A
 **1. Comparing constructor and object initializer**

@@ -1,0 +1,2 @@
+- If a variable is initialized its value is stored in the stack. If it is reassigned to another variable, then the second variable has its column in stack. If the first variable is changed a new block(delete location and next location) is created and edited while the second variable is unchanged.
+- `Reference equals` method works only for object types. Send the parameter with `ref` to track changes in object.
